@@ -1,7 +1,8 @@
+# Agent SDK (bundles the Claude Code runtime) and the MCP library for the stdio inbox server
 claude-agent-sdk>=0.2.140
 mcp>=1.23.0,<3
+# Loads .env into the process environment (the SDK does not read .env itself)
 python-dotenv>=1.0.0
 pytest>=8.0
-# Optional
-streamlit>=1.50.0
+# Optional: LangSmith tracing (LANGSMITH_TRACING=true in .env)
 langsmith[claude-agent-sdk]>=0.14.0
