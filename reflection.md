@@ -23,7 +23,8 @@ Claude Haiku's draft said the ride "is reimbursed", which an employee would read
 A `PreToolUse` hook on `save_decision` blocked it, sent the reason back, and the agent rewrote it as
 "covered at actual cost" (see `evidence/session_restart_demo.txt`). Amounts, caps and the order of checks
 were never left to the prompt at all, and the engine refuses facts that do not add up (it caught a
-missing attendee count on CLM-3010).
+missing attendee count on CLM-3010, see
+`evidence/tool_trace_CLM-3010.txt`).
 
 Code has its own failure mode. My first guard also blocked the plain word "duplicate", which is exactly
 the reason the policy wants the employee to hear, so I narrowed it to internal flag names such as

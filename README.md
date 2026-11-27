@@ -292,6 +292,8 @@ SKIP_AGENT_TESTS=1 pytest -q                # offline only (what CI runs)
   the hostile gym-membership claim.
 - [`evidence/tool_trace_CLM-3006.txt`](evidence/tool_trace_CLM-3006.txt) - all sessions of the demo claim,
   including the blocked draft.
+- [`evidence/tool_trace_CLM-3010.txt`](evidence/tool_trace_CLM-3010.txt) - the engine refusing incomplete
+  facts and the agent correcting them.
 
 ## Model and cost
 
