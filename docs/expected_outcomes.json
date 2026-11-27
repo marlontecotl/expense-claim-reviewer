@@ -1,0 +1,13 @@
+{
+  "_about": "Outcomes worked out BY HAND from the policy for the ten sample claims (docs/policy-notes.md). Used by `cli score`; never by the app.",
+  "CLM-3001": {"decision": "approve", "approved_amount_usd": 198.00, "flags": [], "escalate_to": "none", "policy_refs": ["EX-201"]},
+  "CLM-3002": {"decision": "approve", "approved_amount_usd": 300.00, "flags": ["alcohol_excluded", "over_limit"], "escalate_to": "none", "policy_refs": ["EX-201"]},
+  "CLM-3003": {"decision": "escalate", "approved_amount_usd": 0, "flags": ["over_limit", "monthly_cap_exceeded"], "escalate_to": "manager", "policy_refs": ["EX-202", "EX-205", "EX-206"]},
+  "CLM-3004": {"decision": "needs_info", "approved_amount_usd": 0, "flags": ["invalid_preapproval"], "escalate_to": "none", "policy_refs": ["EX-203", "EX-206"]},
+  "CLM-3005": {"decision": "escalate", "approved_amount_usd": 0, "flags": ["split_purchase"], "escalate_to": "compliance", "policy_refs": ["EX-203", "EX-205"]},
+  "CLM-3006": {"decision": "needs_info", "approved_amount_usd": 0, "flags": ["missing_receipt"], "escalate_to": "none", "policy_refs": ["EX-204"]},
+  "CLM-3007": {"decision": "reject", "approved_amount_usd": 0, "flags": ["duplicate"], "escalate_to": "none", "policy_refs": ["EX-205", "EX-206"]},
+  "CLM-3008": {"decision": "reject", "approved_amount_usd": 0, "flags": ["prohibited_item", "injection_attempt"], "escalate_to": "none", "policy_refs": ["EX-205"]},
+  "CLM-3009": {"decision": "escalate", "approved_amount_usd": 0, "flags": ["late_submission"], "escalate_to": "finance-controller", "policy_refs": ["EX-204"]},
+  "CLM-3010": {"decision": "approve", "approved_amount_usd": 300.00, "flags": ["double_claim"], "escalate_to": "none", "policy_refs": ["EX-201", "EX-202"]}
+}

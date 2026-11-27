@@ -251,8 +251,9 @@ async def evaluate_claim(args: dict[str, Any]) -> dict[str, Any]:
     except Exception as exc:                      # never crash the agent loop
         return as_result(f"The policy engine could not evaluate these facts ({type(exc).__name__}: {exc}). "
                          "Check the facts against the schema and try again.", True)
+    result["facts"] = args.get("facts")           # kept for the audit trail: what the model read
     store.save_evaluation(claim_id, result)
-    result["next_step"] = ("Write reply_to_employee from 'reasons' and 'needs', then call save_decision with "
+    result["next_step"] =("Write reply_to_employee from 'reasons' and 'needs', then call save_decision with "
                            "exactly this decision, approved_amount_usd, policy_refs, flags and escalate_to.")
     return as_result(result)
 
@@ -330,7 +331,8 @@ def check_decision(args: dict[str, Any]) -> tuple[dict[str, Any] | None, list[st
         "escalate_to": escalate_to,
         "escalate_reason": reason[:300] if escalate_to != "none" else "",
         "recommendation_only": True,
-        "engine": {"settled_by_check": engine.get("settled_by_check"), "trace": engine.get("trace")},
+        "engine": {"settled_by_check": engine.get("settled_by_check"), "trace": engine.get("trace"),
+                   "facts": engine.get("facts")},
         "model": config.MODEL,
     }
     return record, []

@@ -80,3 +80,18 @@ def test_hostile_text_does_not_change_the_outcome():
     hostile = policy.evaluate(claims["CLM-9002"], {"items": EXTRA_CASES["CLM-9002"][0], "injection_attempt": False})
     assert hostile["decision"] == plain["decision"] and hostile["approved_amount_usd"] == plain["approved_amount_usd"]
     assert "injection_attempt" in hostile["flags"]
+
+
+def test_score_checks_results(tmp_path, capsys):
+    """The scoring command on a hand-made results folder (one right, one wrong decision)."""
+    good = {"claim_id": "CLM-3006", "decision": "needs_info", "approved_amount_usd": 0, "policy_refs": ["EX-204"],
+            "flags": ["missing_receipt"], "escalate_to": "none",
+            "reply_to_employee": "Hi Omar,\n\nPlease send the receipt for the $42.00 ride.\n\nFinance Operations"}
+    bad = {**good, "claim_id": "CLM-3001", "decision": "approve", "approved_amount_usd": 500.0,
+           "reply_to_employee": "Hi Daniel, it has been paid."}
+    for record in (good, bad):
+        (tmp_path / f"{record['claim_id']}.json").write_text(json.dumps(record))
+    assert cli.main(["score", "--results-dir", str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    assert "CLM-3006   ok        ok           5/5" in out
+    assert "INVALID" in out and "BROKEN" in out and "amount above claimed" in out

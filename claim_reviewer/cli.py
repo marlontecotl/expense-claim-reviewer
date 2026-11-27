@@ -9,6 +9,7 @@ and prints what happened.
     python -m claim_reviewer.cli list                              every claim with its status
     python -m claim_reviewer.cli trace CLAIM_ID                    the tool calls made for a claim
     python -m claim_reviewer.cli batch [--file F] [--force]        review all; copy to results/
+    python -m claim_reviewer.cli score                             check results/ (bonus: own scoring)
     python -m claim_reviewer.cli reset-workspace --yes             delete workspace/ (not results/)
 """
 from __future__ import annotations
@@ -22,8 +23,8 @@ import time
 from pathlib import Path
 from typing import Any
 
-from . import agent, config, store
-from .hooks import read_audit
+from . import agent, config, policy, store
+from .hooks import check_reply, read_audit
 
 CATEGORIES = "meals, travel, equipment, software, entertainment, other"
 
@@ -292,6 +293,53 @@ def cmd_batch(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_score(args: argparse.Namespace) -> int:
+    """Check results/ on its own: seven valid fields, the reply rules, and the outcomes worked out
+    by hand from the policy (docs/expected_outcomes.json). Needs no model."""
+    expected = json.loads((config.ROOT / "docs" / "expected_outcomes.json").read_text(encoding="utf-8"))
+    claims = {c["id"]: c for c in json.loads(config.SAMPLE_CLAIMS.read_text(encoding="utf-8"))}
+    employees, fx = policy.load_employees(), policy.load_fx()
+    files = sorted(p for p in Path(args.results_dir).glob("*.json"))
+    if not files:
+        return fail(f"no decisions in {args.results_dir}/. Run `batch` first.")
+    fields = ("decision", "approved_amount_usd", "flags", "escalate_to", "policy_refs")
+    matched = total = 0
+    print(f"{'claim':<10} {'7 fields':<9} {'reply rules':<12} {'vs policy (by hand)':<20} notes")
+    for path in files:
+        record = json.loads(path.read_text(encoding="utf-8"))
+        claim_id = record.get("claim_id", path.stem)
+        notes = []
+        missing = [f for f in ("claim_id", "decision", "approved_amount_usd", "policy_refs", "flags",
+                               "reply_to_employee", "escalate_to") if f not in record]
+        valid = not missing and record["decision"] in policy.DECISIONS and \
+            record["escalate_to"] in policy.ESCALATION_TARGETS and set(record["flags"]) <= set(policy.FLAGS) and \
+            round(record["approved_amount_usd"], 2) == record["approved_amount_usd"]
+        if missing:
+            notes.append(f"missing {missing}")
+        claim = claims.get(claim_id)
+        reply_ok = "-"
+        if claim:
+            if record.get("approved_amount_usd", 0) > policy.to_usd(claim["amount"], claim["currency"], fx):
+                notes.append("amount above claimed")
+                valid = False
+            problems = check_reply(record.get("reply_to_employee", ""), claim, {"flags": record.get("flags", [])}, employees)
+            reply_ok = "ok" if not problems else "BROKEN"
+            notes += problems
+        score = "-"
+        if claim_id in expected:
+            want = expected[claim_id]
+            hits = [f for f in fields if (set(record.get(f) or []) == set(want[f]) if isinstance(want[f], list)
+                                          else record.get(f) == want[f])]
+            matched += len(hits)
+            total += len(fields)
+            score = f"{len(hits)}/{len(fields)}"
+            notes += [f"{f}: got {record.get(f)}, expected {want[f]}" for f in fields if f not in hits]
+        print(f"{claim_id:<10} {'ok' if valid else 'INVALID':<9} {reply_ok:<12} {score:<20} {'; '.join(notes)[:150]}")
+    if total:
+        print(f"\nFields matching the hand-worked policy outcomes: {matched}/{total}")
+    return 0
+
+
 def cmd_reset(args: argparse.Namespace) -> int:
     if not args.yes:
         return fail(f"this deletes {config.WORKSPACE} (inbox, outbox, sessions, audit log). "
@@ -334,6 +382,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--results-dir", default=str(config.RESULTS))
     p.add_argument("--force", action="store_true", help="re-review claims that already have a decision")
     p.set_defaults(func=cmd_batch)
+    p = sub.add_parser("score", help="check results/ against the seven fields, reply rules and the policy")
+    p.add_argument("--results-dir", default=str(config.RESULTS))
+    p.set_defaults(func=cmd_score)
     p = sub.add_parser("reset-workspace", help="delete workspace/ (inbox, outbox, sessions, audit)")
     p.add_argument("--yes", action="store_true")
     p.set_defaults(func=cmd_reset)
