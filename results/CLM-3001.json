@@ -1,0 +1,46 @@
+{
+  "claim_id": "CLM-3001",
+  "decision": "approve",
+  "approved_amount_usd": 198.0,
+  "policy_refs": [
+    "EX-201"
+  ],
+  "flags": [],
+  "reply_to_employee": "Hi Daniel,\n\nThank you for your claim for the lunch at Bistro 44 on 26 February 2026 with two Acme Corp clients. We recommend approving the full $198.00. The meal is within the business meal limit of $75 per person, and the attendees and business purpose are recorded.\n\nA finance reviewer will make the final decision on this claim. No further action is needed from you at this stage.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalate_reason": "",
+  "recommendation_only": true,
+  "engine": {
+    "settled_by_check": 8,
+    "trace": [
+      "1 prohibited item: no",
+      "2 duplicate: no",
+      "3 late filing: no (4 days)",
+      "4 split purchase: no",
+      "5 documentation and pre-approvals: complete",
+      "6 reimbursable amount: $198.00 of $198.00 claimed",
+      "7 monthly cap: ok ($400.00 + $198.00 <= $1,500.00)",
+      "SETTLED by check 8: approve"
+    ],
+    "facts": {
+      "injection_attempt": false,
+      "items": [
+        {
+          "type": "meal",
+          "amount": 198,
+          "label": "Lunch at Bistro 44 with two Acme Corp clients on 2026-02-26",
+          "date": "2026-02-26",
+          "attendees": 3,
+          "attendees_identified": true,
+          "business_purpose": true,
+          "alcohol_amount": 0,
+          "alcohol_not_itemised": false,
+          "on_per_diem_day": false
+        }
+      ]
+    }
+  },
+  "model": "claude-haiku-5-5",
+  "revision": 1,
+  "saved_at": "2026-11-27T22:41:18Z"
+}

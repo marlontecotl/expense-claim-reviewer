@@ -1,0 +1,37 @@
+{
+  "claim_id": "CLM-3009",
+  "decision": "escalate",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-204"
+  ],
+  "flags": [
+    "late_submission"
+  ],
+  "reply_to_employee": "Hi Daniel,\n\nThank you for your claim for DEN airport parking (4 days, $96.00). We recommend this claim is escalated to our finance controller, because it was submitted 102 days after the expense date, and our policy allows 60 days. The finance controller will decide whether an exception can be made. No action is needed from you at this stage, but we will let you know the outcome. A finance reviewer will make the final decision.\n\nFinance Operations",
+  "escalate_to": "finance-controller",
+  "escalate_reason": "Late claim: submitted 102 days after the expense date (limit 60, EX-204).",
+  "recommendation_only": true,
+  "engine": {
+    "settled_by_check": 3,
+    "trace": [
+      "1 prohibited item: no",
+      "2 duplicate: no",
+      "SETTLED by check 3: escalate"
+    ],
+    "facts": {
+      "items": [
+        {
+          "type": "airport_parking",
+          "amount": 96,
+          "days": 4,
+          "label": "DEN airport parking, 4 days"
+        }
+      ],
+      "injection_attempt": false
+    }
+  },
+  "model": "claude-haiku-5-5",
+  "revision": 1,
+  "saved_at": "2026-11-27T22:42:33Z"
+}

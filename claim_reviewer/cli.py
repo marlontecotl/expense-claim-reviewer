@@ -29,6 +29,14 @@ from .hooks import check_reply, read_audit
 CATEGORIES = "meals, travel, equipment, software, entertainment, other"
 
 
+def rel(path: Path | str) -> str:
+    """Show paths relative to the repo (no home folder in transcripts)."""
+    try:
+        return str(Path(path).resolve().relative_to(config.ROOT))
+    except ValueError:
+        return str(path)
+
+
 # ------------------------------------------------------------------ printing helpers
 
 def print_claim(claim: dict[str, Any]) -> None:
@@ -53,7 +61,7 @@ def print_decision(claim_id: str) -> None:
     print(f"  policy_refs          {', '.join(decision['policy_refs'])}")
     print(f"  flags                {', '.join(decision['flags']) or '-'}")
     print(f"  escalate_to          {escalate}")
-    print(f"  saved to             {store.decision_path(claim_id)}")
+    print(f"  saved to             {rel(store.decision_path(claim_id))}")
     print("\nDraft reply to the employee (recommendation only, not sent):\n")
     print("  " + decision["reply_to_employee"].replace("\n", "\n  "))
 
@@ -72,7 +80,7 @@ def fail(message: str) -> int:
 def require_claim(claim_id: str) -> dict[str, Any] | None:
     claim = store.load_claim(claim_id)
     if claim is None:
-        fail(f"no claim {claim_id!r} in {config.INBOX}. Use `list` to see the ids.")
+        fail(f"no claim {claim_id!r} in {rel(config.INBOX)}. Use `list` to see the ids.")
     return claim
 
 
@@ -149,7 +157,7 @@ def cmd_submit(args: argparse.Namespace) -> int:
         path = store.save_claim(raw)
     except ValueError as exc:
         return fail(f"claim not saved: {exc}")
-    print(f"Saved claim {path.stem} -> {path}")
+    print(f"Saved claim {path.stem} -> {rel(path)}")
     if args.review:
         run = asyncio.run(run_review(path.stem))
         print_run(run, run["session_id"])
@@ -204,7 +212,7 @@ def cmd_show(args: argparse.Namespace) -> int:
 def cmd_list(args: argparse.Namespace) -> int:
     claims = store.list_claims("all")
     if not claims:
-        print(f"No claims in {config.INBOX}.")
+        print(f"No claims in {rel(config.INBOX)}.")
         return 0
     print(f"{'claim':<20} {'status':<9} {'employee':<16} {'amount':>12}  decision")
     for c in claims:
@@ -218,7 +226,7 @@ def cmd_list(args: argparse.Namespace) -> int:
 def cmd_trace(args: argparse.Namespace) -> int:
     entries = read_audit(args.claim_id)
     if not entries:
-        return fail(f"no tool calls recorded for {args.claim_id} in {config.AUDIT_FILE}")
+        return fail(f"no tool calls recorded for {args.claim_id} in {rel(config.AUDIT_FILE)}")
     print(f"Tool-call trace for {args.claim_id} (from {config.AUDIT_FILE.name}):")
     session = None
     for e in entries:
@@ -229,7 +237,7 @@ def cmd_trace(args: argparse.Namespace) -> int:
             print(f"{e['at']}  CALL    {e['tool']}  {e['input']}")
         else:
             label = {"result": "result", "error": "ERROR ", "denied": "DENIED"}[e["event"]]
-            print(f"{e['at']}  {label}  {e['tool']}  {e.get('output', '')[:300]}")
+            print(f"{e['at']}  {label}  {e['tool']}  {' '.join(str(e.get('output', '')).split())[:300]}")
     return 0
 
 
@@ -289,7 +297,7 @@ def cmd_batch(args: argparse.Namespace) -> int:
         lines += ["", f"Claims reviewed in this run: {len(costs)}. Total cost: ${sum(costs):.4f}. "
                       f"Average per claim: ${sum(costs) / len(costs):.4f}."]
     (results / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"\nCopied decisions and drafts to {results}/ and wrote {results / 'summary.md'}")
+    print(f"\nCopied decisions and drafts to {rel(results)}/ and wrote {rel(results / 'summary.md')}")
     return 0
 
 
@@ -342,12 +350,12 @@ def cmd_score(args: argparse.Namespace) -> int:
 
 def cmd_reset(args: argparse.Namespace) -> int:
     if not args.yes:
-        return fail(f"this deletes {config.WORKSPACE} (inbox, outbox, sessions, audit log). "
+        return fail(f"this deletes {rel(config.WORKSPACE)} (inbox, outbox, sessions, audit log). "
                     "Run again with --yes to confirm. results/ is not touched.")
     if config.WORKSPACE.exists():
         shutil.rmtree(config.WORKSPACE)
     config.ensure_dirs()
-    print(f"Workspace reset: {config.WORKSPACE}")
+    print(f"Workspace reset: {rel(config.WORKSPACE)}")
     return 0
 
 

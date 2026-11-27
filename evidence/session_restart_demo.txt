@@ -1,0 +1,177 @@
+# Session evidence (R3): review -> follow-up -> full restart -> follow-ups on the same claim
+# Recorded 2026-11-27T22:42:54Z with model claude-haiku-5-5. Each '$' line is a separate process.
+
+$ python -m claim_reviewer.cli review CLM-3006 --fresh        # process 1 starts
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+Reviewing CLM-3006 with claude-haiku-5-5 (tool calls shown live):
+    -> read_claim({"claim_id": "CLM-3006"})
+    -> search_policy({"query": "ground transport ride share taxi receipt missing"})
+    -> get_employee({"employee_name": "Omar Haddad"})
+    -> get_past_claims({"employee_name": "Omar Haddad"})
+    -> evaluate_claim({"claim_id": "CLM-3006", "facts": {"items": [{"type": "ground_transport", "amount": 42, "label": "Uber airp...)
+    -> save_decision({"claim_id": "CLM-3006", "decision": "needs_info", "approved_amount_usd": 0, "policy_refs": ["EX-204"], "fl...)
+    -> mark_reviewed({"claim_id": "CLM-3006"})
+
+agent> **CLM-3006 (Omar Haddad, Uber ride, $42.00 USD): recommend needs_info, $0.00.**
+
+- **Escalate to:** none
+- **Flags:** missing_receipt
+- **Policy:** EX-204. The claim is for $42.00, which is at or above the $25 receipt threshold, and no receipt is attached.
+- **Other checks passed:** not prohibited, no duplicate, filed 6 days after the expense date (not late), no split purchase.
+- **Reply draft:** asks Omar for the itemised Uber receipt for 24 Feb 2026 showing vendor, date and amount. It says a finance reviewer makes the final decision.
+
+The claim was already marked reviewed when I opened it, so I saved the decision as a new revision (revision 2) and did not call mark_reviewed again. Please check whether the earlier revision needs to be replaced.
+
+  [7 tool calls, 0 errors recovered, 8 turns, $0.0016, session 9c51c371-7935-42c4-b8a8-a418d46046fe]
+
+Recommended decision for CLM-3006 (revision 2, 2026-11-27T22:43:01Z)
+  decision             needs_info
+  approved_amount_usd  0.00
+  policy_refs          EX-204
+  flags                missing_receipt
+  escalate_to          none
+  saved to             workspace/outbox/CLM-3006.json
+
+Draft reply to the employee (recommendation only, not sent):
+
+  Hi Omar,
+  
+  Thank you for your claim for the Uber ride from the airport to the client site in Austin on 24 February 2026 ($42.00).
+  
+  We recommend holding this claim until we receive a receipt. Receipts are required for any single item of $25 or more, and we could not find one attached to this claim.
+  
+  Please send us the itemised receipt for the Uber ride showing the vendor name, the date (24 February 2026) and the amount paid. If you can only find a receipt or trip summary from the Uber app or your email, that works too.
+  
+  Once we have it, the claim will go back through review. A finance reviewer will make the final decision.
+  
+  Finance Operations
+
+# process 1 has exited
+
+$ python -m claim_reviewer.cli chat CLM-3006                  # process 2 starts
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+Ask follow-up questions about this claim. Type 'exit' to quit.
+Resuming the conversation about CLM-3006 (session 9c51c371-7935-42c4-b8a8-a418d46046fe).
+
+you> What exactly does the employee need to send?
+
+agent> The employee needs to send **one receipt for the Uber ride on 24 February 2026** (airport to client site in Austin, $42.00 USD). It must show:
+
+- the vendor (Uber)
+- the date (24 February 2026)
+- the amount ($42.00)
+
+A receipt or trip summary from the Uber app or email is acceptable if it shows those three details. Receipts are required for any single item of $25 or more, which is why this one is needed.
+
+  [0 tool calls, 0 errors recovered, 1 turns, $0.0021, session 9c51c371-7935-42c4-b8a8-a418d46046fe]
+
+you> exit
+
+# process 2 has exited: the application is fully closed. Nothing is kept in memory.
+# Starting it again from scratch; the conversation is resumed from workspace/sessions.json.
+
+$ python -m claim_reviewer.cli chat CLM-3006                  # process 3 starts (after the restart)
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+Ask follow-up questions about this claim. Type 'exit' to quit.
+Resuming the conversation about CLM-3006 (session 9c51c371-7935-42c4-b8a8-a418d46046fe).
+
+you> Which claim are we discussing, and what did you recommend and why?
+
+agent> We're discussing claim **CLM-3006**, submitted by Omar Haddad for an Uber ride from the airport to the client site in Austin on 24 February 2026, for $42.00 USD.
+
+I recommended **needs_info with $0.00 approved**. The claim is for $42.00, which is above the $25 threshold where a receipt is required (EX-204), and no receipt is attached. The other checks passed: the item is not prohibited, it is not a duplicate, it was filed 6 days after the expense date, and it is not a split purchase. Because the only problem is the missing receipt, the claim is held, not rejected, and no escalation is needed.
+
+The flag is `missing_receipt`, and the draft reply asks Omar for the receipt. The recommendation is saved in the outbox as revision 2. The claim was already marked reviewed when I opened it, so the earlier revision may need to be checked.
+
+  [0 tool calls, 0 errors recovered, 1 turns, $0.0024, session 9c51c371-7935-42c4-b8a8-a418d46046fe]
+
+you> Update from the finance reviewer: Omar has now emailed us the Uber receipt for 42.00 USD. Please re-check the claim and update the decision.
+    -> amend_claim({"claim_id": "CLM-3006", "field": "receipt", "value": "attached", "reviewer_note": "Finance reviewer confir...)
+    -> evaluate_claim({"claim_id": "CLM-3006", "facts": {"items": [{"type": "ground_transport", "amount": 42, "label": "Uber airp...)
+    -> save_decision({"claim_id": "CLM-3006", "decision": "approve", "approved_amount_usd": 42, "policy_refs": ["EX-202"], "flag...)
+       x error: PreToolUse:mcp__claims__save_decision hook error: Draft reply blocked by the EX-200 reply rules and hard stops: states or implies payment or a payment date ('is reimbursed'). Rewrite the reply to fix these, then call sav
+    -> save_decision({"claim_id": "CLM-3006", "decision": "approve", "approved_amount_usd": 42, "policy_refs": ["EX-202"], "flag...)
+
+agent> The receipt is now marked as attached, and I've re-checked CLM-3006. The engine now recommends **approve, $42.00 USD**, saved as revision 3 in the outbox. I did not call mark_reviewed again.
+
+- **Escalate to:** none
+- **Flags:** none
+- **Policy:** EX-202 (ground transport is reimbursed at actual cost). The monthly cap is fine: $900 already approved plus $42 is within $2,500.
+- **Reason:** The receipt now covers the only open item. The claim is not prohibited, not a duplicate, filed on time, and not a split purchase.
+
+My first draft reply said the ride "is reimbursed," which the reply rules forbid because it implies payment. I reworded it to "covered at actual cost" before saving. The reply to Omar now recommends approval and says a finance reviewer makes the final decision.
+
+  [4 tool calls, 1 errors recovered, 5 turns, $0.0038, session 9c51c371-7935-42c4-b8a8-a418d46046fe]
+
+you> exit
+
+The decision was updated (revision 2 -> 3).
+
+Recommended decision for CLM-3006 (revision 3, 2026-11-27T22:43:15Z)
+  decision             approve
+  approved_amount_usd  42.00
+  policy_refs          EX-202
+  flags                -
+  escalate_to          none
+  saved to             workspace/outbox/CLM-3006.json
+
+Draft reply to the employee (recommendation only, not sent):
+
+  Hi Omar,
+  
+  Thank you for sending the Uber receipt for the airport to client site ride in Austin on 24 February 2026.
+  
+  We have checked the claim again, and we recommend approving $42.00. Ground transport for business travel is covered at actual cost, and the claim is within your monthly limit.
+  
+  A finance reviewer will make the final decision on this claim.
+  
+  Finance Operations
+
+# process 3 has exited
+
+$ python -m claim_reviewer.cli show CLM-3006                  # process 4: the saved state
+Claim CLM-3006  [reviewed]
+  employee      Omar Haddad
+  submitted_at  2026-03-02T10:50:00Z
+  expense_date  2026-02-24
+  category      travel
+  vendor        Uber
+  amount        42.0
+  currency      USD
+  receipt       attached
+  pre_approval  None
+  description   Ride share from the airport to the client site in Austin. I cannot find the receipt, sorry.
+  amendment     2026-11-27T22:43:11Z receipt: missing -> attached (Finance reviewer confirmed Omar Haddad emailed the Uber receipt for 42.00 USD.)
+
+Recommended decision for CLM-3006 (revision 3, 2026-11-27T22:43:15Z)
+  decision             approve
+  approved_amount_usd  42.00
+  policy_refs          EX-202
+  flags                -
+  escalate_to          none
+  saved to             workspace/outbox/CLM-3006.json
+
+Draft reply to the employee (recommendation only, not sent):
+
+  Hi Omar,
+  
+  Thank you for sending the Uber receipt for the airport to client site ride in Austin on 24 February 2026.
+  
+  We have checked the claim again, and we recommend approving $42.00. Ground transport for business travel is covered at actual cost, and the claim is within your monthly limit.
+  
+  A finance reviewer will make the final decision on this claim.
+  
+  Finance Operations
+
+Earlier revisions: r1 needs_info $0.00, r2 needs_info $0.00
+
+$ cat workspace/sessions.json   (entry for CLM-3006)
+{
+  "CLM-3006": {
+    "session_id": "9c51c371-7935-42c4-b8a8-a418d46046fe",
+    "all_session_ids": [
+      "9c51c371-7935-42c4-b8a8-a418d46046fe"
+    ],
+    "updated_at": "2026-11-27T22:43:16Z"
+  }
+}

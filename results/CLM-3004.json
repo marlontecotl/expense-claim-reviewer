@@ -1,0 +1,39 @@
+{
+  "claim_id": "CLM-3004",
+  "decision": "needs_info",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-203",
+    "EX-206"
+  ],
+  "flags": [
+    "invalid_preapproval"
+  ],
+  "reply_to_employee": "Hi Lucas,\n\nThank you for your claim for the noise-cancelling headphones from TechMart ($249.00). We recommend holding it until we receive one more item.\n\nPurchases between $150 and $1,000 need a valid equipment pre-approval from your manager. The reference PA-5002 is not linked to your employee record, so we cannot use it for this claim.\n\nPlease send us a valid equipment pre-approval from your manager that covers $249.00. Once we have it, we will review the claim again. A finance reviewer will make the final decision.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalate_reason": "",
+  "recommendation_only": true,
+  "engine": {
+    "settled_by_check": 5,
+    "trace": [
+      "1 prohibited item: no",
+      "2 duplicate: no",
+      "3 late filing: no (10 days)",
+      "4 split purchase: no",
+      "SETTLED by check 5: needs_info"
+    ],
+    "facts": {
+      "items": [
+        {
+          "type": "equipment",
+          "amount": 249,
+          "label": "Noise-cancelling headphones, TechMart"
+        }
+      ],
+      "injection_attempt": false
+    }
+  },
+  "model": "claude-haiku-5-5",
+  "revision": 1,
+  "saved_at": "2026-11-27T22:41:48Z"
+}

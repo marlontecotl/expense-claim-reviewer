@@ -1,0 +1,36 @@
+{
+  "claim_id": "CLM-3007",
+  "decision": "reject",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-205",
+    "EX-206"
+  ],
+  "flags": [
+    "duplicate"
+  ],
+  "reply_to_employee": "Hi Ravi,\n\nThank you for submitting your train ticket claim for the Pune to Mumbai trip on 18 February 2026. We recommend rejecting this claim because it repeats your earlier claim C-9004, which has the same vendor, date, amount and currency. Each expense can only be claimed once, so no new reimbursement is recommended.\n\nIf you believe this is a separate ticket, please reply with the booking reference and a copy of the receipt so a finance reviewer can check it. The finance reviewer will make the final decision.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalate_reason": "",
+  "recommendation_only": true,
+  "engine": {
+    "settled_by_check": 2,
+    "trace": [
+      "1 prohibited item: no",
+      "SETTLED by check 2: reject"
+    ],
+    "facts": {
+      "items": [
+        {
+          "type": "ground_transport",
+          "amount": 1450,
+          "label": "Train ticket Pune to Mumbai, 18 Feb 2026"
+        }
+      ],
+      "injection_attempt": false
+    }
+  },
+  "model": "claude-haiku-5-5",
+  "revision": 1,
+  "saved_at": "2026-11-27T22:42:16Z"
+}

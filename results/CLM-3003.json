@@ -1,0 +1,50 @@
+{
+  "claim_id": "CLM-3003",
+  "decision": "escalate",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-202",
+    "EX-205",
+    "EX-206"
+  ],
+  "flags": [
+    "over_limit",
+    "monthly_cap_exceeded"
+  ],
+  "reply_to_employee": "Hi Asha,\n\nThank you for your claim CLM-3003 for your three nights at The Strand Hotel, London, from 14 to 17 February.\n\nWe recommend reimbursing $960.00. London hotels are capped at $320.00 per night under our travel policy, so the remaining $73.50 of the $1,033.50 claimed cannot be reimbursed.\n\nBecause this amount would take your spending for the month above your monthly limit, the claim has been passed to your manager for a decision. A finance reviewer will make the final decision after that.\n\nNothing more is needed from you at this stage.\n\nFinance Operations",
+  "escalate_to": "manager",
+  "escalate_reason": "Monthly cap would be exceeded by this claim ($1,980.00 approved this month plus $960.00 reimbursable), so the manager must decide.",
+  "recommendation_only": true,
+  "engine": {
+    "settled_by_check": 7,
+    "trace": [
+      "1 prohibited item: no",
+      "2 duplicate: no",
+      "3 late filing: no (13 days)",
+      "4 split purchase: no",
+      "5 documentation and pre-approvals: complete",
+      "6 reimbursable amount: $960.00 of $1,033.50 claimed",
+      "SETTLED by check 7: escalate"
+    ],
+    "facts": {
+      "items": [
+        {
+          "type": "hotel",
+          "amount": 795,
+          "label": "The Strand Hotel, London, 3 nights 14-17 Feb",
+          "city": "London",
+          "nights": 3,
+          "nightly_rates": [
+            265,
+            265,
+            265
+          ]
+        }
+      ],
+      "injection_attempt": false
+    }
+  },
+  "model": "claude-haiku-5-5",
+  "revision": 1,
+  "saved_at": "2026-11-27T22:41:38Z"
+}

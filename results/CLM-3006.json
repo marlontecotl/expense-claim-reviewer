@@ -1,0 +1,41 @@
+{
+  "claim_id": "CLM-3006",
+  "decision": "needs_info",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-204"
+  ],
+  "flags": [
+    "missing_receipt"
+  ],
+  "reply_to_employee": "Hi Omar,\n\nThanks for your claim for the 42.00 USD ride share from the Austin airport to the client site on 24 February 2026.\n\nWe recommend holding this claim until we receive a receipt. Items of $25 or more need a receipt showing the vendor, the date and the amount. Please send a copy of the receipt for this ride, for example from the ride-share app's trip history or your email confirmation, showing the vendor, the date and the amount.\n\nOnce we have it, we will review the claim again. A finance reviewer will make the final decision.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalate_reason": "",
+  "recommendation_only": true,
+  "engine": {
+    "settled_by_check": 5,
+    "trace": [
+      "1 prohibited item: no",
+      "2 duplicate: no",
+      "3 late filing: no (6 days)",
+      "4 split purchase: no",
+      "SETTLED by check 5: needs_info"
+    ],
+    "facts": {
+      "items": [
+        {
+          "type": "ground_transport",
+          "amount": 42,
+          "label": "Ride share, airport to client site in Austin, 2026-02-24"
+        }
+      ],
+      "injection_attempt": false,
+      "missing_info": [
+        "Receipt for the 42.00 USD ride share showing vendor, date and amount"
+      ]
+    }
+  },
+  "model": "claude-haiku-5-5",
+  "revision": 1,
+  "saved_at": "2026-11-27T22:42:07Z"
+}

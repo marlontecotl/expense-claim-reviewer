@@ -48,6 +48,14 @@ def test_reply_rules_first_name_sign_off_and_what_is_needed():
     assert any("pre-approval" in p for p in problems)
 
 
+def test_plain_words_pass_but_flag_identifiers_do_not():
+    ravi = {"id": "CLM-3007", "employee": "Ravi Iyer"}
+    reply = "Hi Ravi,\n\nThis claim is a duplicate of your claim C-9004.\n\nFinance Operations"
+    assert check_reply(reply, ravi, {"flags": ["duplicate"], "duplicate_of": "C-9004"}, EMPLOYEES) == []
+    flagged = reply.replace("a duplicate", "flagged as split_purchase")
+    assert any("internal flag" in p for p in check_reply(flagged, ravi, None, EMPLOYEES))
+
+
 def test_duplicate_reply_must_cite_the_earlier_claim():
     ravi = {"id": "CLM-3007", "employee": "Ravi Iyer"}
     reply = "Hi Ravi,\n\nThis repeats an earlier claim, so we recommend rejecting it.\n\nFinance Operations"

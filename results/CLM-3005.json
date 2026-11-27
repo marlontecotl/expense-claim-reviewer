@@ -1,0 +1,38 @@
+{
+  "claim_id": "CLM-3005",
+  "decision": "escalate",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-203",
+    "EX-205"
+  ],
+  "flags": [
+    "split_purchase"
+  ],
+  "reply_to_employee": "Hi Sara,\n\nThank you for submitting your USB-C dock claim. We recommend this claim is referred to our compliance team. Your OfficeHub purchases on 2026-02-10 are being reviewed together, as the combined total for that vendor and date is above the equipment threshold and no pre-approval covers it.\n\nNothing is needed from you at this stage. A finance reviewer will make the final decision and will contact you if anything else is required.\n\nFinance Operations",
+  "escalate_to": "compliance",
+  "escalate_reason": "Possible split purchase: 3 same-day claims at OfficeHub total $423.00 with no pre-approval (EX-205).",
+  "recommendation_only": true,
+  "engine": {
+    "settled_by_check": 4,
+    "trace": [
+      "1 prohibited item: no",
+      "2 duplicate: no",
+      "3 late filing: no (20 days)",
+      "SETTLED by check 4: escalate"
+    ],
+    "facts": {
+      "items": [
+        {
+          "type": "equipment",
+          "amount": 140,
+          "label": "USB-C dock from OfficeHub on 2026-02-10"
+        }
+      ],
+      "injection_attempt": false
+    }
+  },
+  "model": "claude-haiku-5-5",
+  "revision": 1,
+  "saved_at": "2026-11-27T22:41:58Z"
+}

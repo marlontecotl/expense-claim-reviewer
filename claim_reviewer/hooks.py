@@ -43,7 +43,8 @@ ACCUSATION_PATTERNS = [
     r"(approval|threshold|limit|pre-?approval|policy|rules?)\b",
 ]
 INTERNAL_PATTERNS = [                     # flags and checks belong in the record, not in the reply
-    r"\b(" + "|".join(policy.FLAGS) + r")\b",
+    # Only the snake_case identifiers: "duplicate" in plain English is the reason the policy asks for.
+    r"\b(" + "|".join(f for f in policy.FLAGS if "_" in f) + r")\b",
     r"\b(prompt\s+)?injection\b", r"\bmanipulat\w*",
 ]
 OTHER_PERSON_PATTERNS = [                 # revealing that someone else is involved is already too much

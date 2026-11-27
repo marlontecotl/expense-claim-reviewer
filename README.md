@@ -174,15 +174,22 @@ Additional interpretations made while implementing:
 
 - Model: `claude-haiku-5-5` by default (`COURSE_MODEL` in `.env`). The rule engine carries the accuracy,
   so a small, cheap model is enough to read claims and write replies.
-- Typical cost per claim: **pending - filled in from `results/summary.md` after the first `batch` run.**
+- Typical cost per claim with `claude-haiku-5-5`: **about $0.002** (average $0.0018, range $0.0014-$0.0029;
+  $0.0184 for all ten sample claims), with 8-11 turns per review (`results/summary.md`).
+  A follow-up question costs about $0.002 as well. Each run is capped at 30 turns and $0.50.
 
 ## Results and evidence
 
-- `results/`: the decision (`<id>.json`, seven fields + engine trace) and draft (`<id>.reply.md`) for the ten
-  sample claims, and `summary.md` (decision, amount, turns, tool calls, cost). Produced by `batch`, never
-  edited by hand. `python -m claim_reviewer.cli score` checks them.
-- `evidence/`: a terminal session showing review -> follow-up -> full restart -> follow-up on the same
-  claim, and a tool-call trace for one claim (`trace`).
+- `results/`: the decision (`<id>.json`, seven fields + engine trace + the facts the model read) and draft
+  (`<id>.reply.md`) for the ten sample claims, and `summary.md` (decision, amount, turns, tool calls, cost).
+  Produced by `batch`, never edited by hand. `python -m claim_reviewer.cli score` checks them:
+  all seven fields valid, every reply passes the reply rules, and 50/50 fields match the outcomes worked
+  out by hand from the policy (`docs/expected_outcomes.json`).
+- `evidence/session_restart_demo.txt`: review -> follow-up -> the app fully closed -> a new process resumes
+  the same conversation (same session id), recalls the claim and decision, and updates the decision when
+  the reviewer confirms the receipt arrived (revision 3). It also shows the reply guard blocking a draft.
+- `evidence/tool_trace_CLM-3008.txt` (the hostile gym claim) and `evidence/tool_trace_CLM-3006.txt`
+  (all sessions of the demo claim): every tool call and result, from `workspace/audit.jsonl`.
 
 ## Limitations
 
