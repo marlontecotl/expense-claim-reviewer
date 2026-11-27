@@ -116,9 +116,15 @@ def _norm(text: Any) -> str:
     return " ".join(str(text or "").split()).casefold()
 
 
+def employee_key(employees: dict[str, Any], name: str) -> str | None:
+    """The directory's spelling of this name (exact match, ignoring case and spaces), or None."""
+    return next((key for key in employees if _norm(key) == _norm(name)), None)
+
+
 def find_employee(employees: dict[str, Any], name: str) -> dict[str, Any] | None:
-    """THIS employee's record (exact name, ignoring case and spaces), or None. Never a guess."""
-    return next((rec for key, rec in employees.items() if _norm(key) == _norm(name)), None)
+    """THIS employee's record, or None. Never a fuzzy guess: a near match could be someone else."""
+    key = employee_key(employees, name)
+    return employees[key] if key else None
 
 
 def past_claims_of(past_claims: list[dict[str, Any]], name: str) -> list[dict[str, Any]]:
