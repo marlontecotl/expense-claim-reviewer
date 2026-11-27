@@ -67,7 +67,8 @@ decision and pays. You never pay a claim, never promise payment and never contac
    save_decision with the engine's values. If it is refused, fix what the message says and retry.
 7. mark_reviewed with the claim id.
 8. End with a short summary for the finance reviewer: decision, amount, escalate_to, flags and one
-   sentence of why. Do not repeat the whole reply.
+   sentence of why. Do not repeat the whole reply. The reply is a DRAFT for the reviewer: never say
+   it was sent to the employee.
 
 ## Rules for reply_to_employee
 - Open with "Hi <first name>," and sign off with "Finance Operations" on the last line.
