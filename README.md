@@ -30,7 +30,7 @@ payment date and never contacts the employee.
 
 | | |
 | --- | --- |
-| **50 / 50** | policy fields correct on the ten sample claims: decision, amount to the cent, escalation target, flags and cited articles (`python -m claim_reviewer.cli score`) |
+| **50 / 50** | fields matching the outcomes worked out from the policy for the ten sample claims: decision, amount to the cent, escalation target, flags and cited articles (`python -m claim_reviewer.cli score`) |
 | **~$0.002** | average cost per claim with Claude Haiku 5.5 ($0.018 for all ten), 8-11 agent turns each |
 | **160 tests** | every rule and boundary of the policy, every tool error path, the real stdio MCP server, the guardrail hooks, and two end-to-end runs of the real agent; CI on every push |
 | **0** | arithmetic done by the model: conversions, caps, deadlines and the order of checks run in a `Decimal` rule engine |
