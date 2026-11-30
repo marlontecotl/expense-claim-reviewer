@@ -1,6 +1,7 @@
 # Evidence
 
-All files are unedited terminal output of `python -m claim_reviewer.cli ...` (model `claude-haiku-5-5`).
+All files are terminal output of `python -m claim_reviewer.cli ...` (model `claude-haiku-5-5`), unedited
+except for the lines starting with `#` in `session_restart_demo.txt`, which are annotations marking each process.
 
 | File | What it shows |
 | --- | --- |
