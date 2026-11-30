@@ -12,7 +12,9 @@ import pytest
 
 from claim_reviewer import agent, cli, config, hooks, store
 
-HAS_CREDENTIALS = bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("CLAUDE_CODE_USE_BEDROCK"))
+_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+# The placeholder copied from .env.example is not a real key: skip these tests instead of failing.
+HAS_CREDENTIALS = bool((_KEY and "your-key" not in _KEY) or os.environ.get("CLAUDE_CODE_USE_BEDROCK"))
 pytestmark = pytest.mark.skipif(not HAS_CREDENTIALS or os.environ.get("SKIP_AGENT_TESTS") == "1",
                                 reason="no model credentials configured (see .env.example)")
 
